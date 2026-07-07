@@ -1,0 +1,11 @@
+# macOS metadata files
+._*
+.DS_Store
+
+# Go binaries / builds
+/GoTickets
+/main
+/bin/
+
+# Environment files
+.env
