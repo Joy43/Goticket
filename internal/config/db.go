@@ -5,10 +5,16 @@ import (
 	"gorm.io/gorm"
 )
 
-func ConnectDatabse(cfg *Config) *gorm.DB {
-	dsn:=cfg.Dsn
-	db,err:=gorm.Open(postgres.Open(dsn),&gorm.Config{})
-	if err!=nil{
-		log.f
+func ConnectDatabase(cfg *Config) *gorm.DB {
+	dsn := cfg.Dsn
+	db, err := gorm.Open(postgres.Open(dsn), &gorm.Config{
+		TranslateError: true,
+	})
+
+	if err != nil {
+		panic("failed to connect database")
+	} else {
+		println("Database connection successful")
 	}
-}	
+	return db
+}

@@ -68,3 +68,7 @@ Expected response:
 ```json
 {"message":"Hello, World!"}
 ```
+
+``` delete >_ file
+find . -name "._*" -delete
+```
