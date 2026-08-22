@@ -2,8 +2,10 @@ package user
 
 import (
 	"fmt"
-	"gotickets/internal/auth"
+
 	"gotickets/internal/domain/user/dto"
+
+	"go.mongodb.org/mongo-driver/v2/x/mongo/driver/auth"
 )
 
 var ErrInvalidCredentials = fmt.Errorf("invalid email or password")
@@ -53,7 +55,7 @@ func (s *service) LoginUser(req dto.LoginRequest) (*dto.Response, error) {
 	}
 
 	if user == nil {
-		return nil, ErrInvalidCredentials // User not found
+		return nil, ErrInvalidCredentials 
 	}
 
 	// check password
