@@ -2,10 +2,8 @@ package user
 
 import (
 	"fmt"
-
-	"gotickets/internal/domain/user/dto"
-
-	"go.mongodb.org/mongo-driver/v2/x/mongo/driver/auth"
+	"goticket/internal/auth"
+	"goticket/internal/user/dto"
 )
 
 var ErrInvalidCredentials = fmt.Errorf("invalid email or password")
